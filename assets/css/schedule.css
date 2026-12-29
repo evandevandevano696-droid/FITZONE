@@ -1,0 +1,117 @@
+
+/* ==============================
+   SECTION JADWAL FITNESS
+============================== */
+
+.schedule {
+    background: #000000;
+    padding: 90px 8%;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    justify-items: center;
+    gap: 30px;
+    margin-top: 45px;
+}
+
+/* KARTU JADWAL */
+
+.schedule-card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    padding: 28px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1f1f1f, #121212);
+    border: 1px solid #292929;
+    border-top: 4px solid #ed1c24;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.schedule-card::before {
+    display: inline-flex;
+    margin-bottom: 16px;
+    padding: 6px 10px;
+    content: "FITZONE • CLASS";
+    color: #ff777c;
+    background: rgba(237, 28, 36, 0.12);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.schedule-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.schedule-card h3 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 18px;
+    text-transform: capitalize;
+}
+
+.schedule-card p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    color: #c7c7c7;
+    background: rgba(255, 255, 255, 0.045);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 9px;
+}
+
+.schedule-card p::before {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    content: "";
+    background: #ed1c24;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(237, 28, 36, 0.55);
+}
+
+.schedule-card p:last-child {
+    margin-bottom: 0;
+    color: #ffffff;
+    background: rgba(237, 28, 36, 0.1);
+    font-weight: 700;
+}
+
+/* PESAN LOADING DAN KOSONG */
+
+.schedule-grid .loading,
+.schedule-grid .empty-message,
+.schedule-grid .error-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #6b7280;
+    padding: 30px 10px;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+    .schedule {
+        padding: 65px 6%;
+    }
+
+    .schedule-grid {
+        gap: 22px;
+    }
+
+    .schedule-card {
+        padding: 24px;
+    }
+}

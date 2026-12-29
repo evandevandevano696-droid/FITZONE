@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - FITZONE</title>
+
+    <link rel="stylesheet" href="assets/css/admin-login.css">
+</head>
+
+<body>
+
+    <div class="login-box">
+        <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+
+        <h1>FITZONE</h1>
+        <p>Login Administrator</p>
+
+        <form id="loginForm">
+            <label>Email Admin</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Masukkan email admin"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                LOGIN ADMIN
+            </button>
+        </form>
+
+        <div id="pesan"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+
+    <script src="assets/js/admin-login.js?v=2"></script>
+
+</body>
+</html>

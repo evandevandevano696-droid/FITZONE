@@ -1,0 +1,303 @@
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #0b0b0b;
+    color: #f8fafc;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px 5%;
+    background: #111827;
+    color: #fff;
+}
+
+header h2 {
+    margin: 0;
+    color: #ef4444;
+    letter-spacing: 0.5px;
+}
+
+header a {
+    padding: 10px 15px;
+    border-radius: 7px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+header a:hover {
+    background: #b91c1c;
+}
+
+main {
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    margin: 42px auto 64px;
+}
+
+main > h1 {
+    margin: 0 0 8px;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.2;
+}
+
+main > p {
+    margin: 0 0 24px;
+    color: #a1a1aa;
+    line-height: 1.6;
+}
+
+.panel {
+    margin: 20px 0;
+    padding: clamp(20px, 3vw, 32px);
+    color: #1f2937;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.24);
+}
+
+.panel h2 {
+    margin: 0 0 22px;
+    color: #111827;
+    font-size: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 20px;
+}
+
+.form-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field-full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+input,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 13px;
+    color: #1f2937;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    min-height: 44px;
+    padding: 10px 18px;
+}
+
+#tombolSimpan {
+    color: #fff;
+    background: #dc2626;
+}
+
+#tombolSimpan:hover {
+    background: #b91c1c;
+}
+
+#tombolBatal {
+    color: #334155;
+    background: #e2e8f0;
+}
+
+#tombolBatal:hover {
+    background: #cbd5e1;
+}
+
+#pesan {
+    margin: 14px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#pesan:empty {
+    display: none;
+}
+
+#daftarPelatih {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    justify-items: center;
+    gap: 16px;
+}
+
+.trainer-card {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #dc2626;
+    border-radius: 12px;
+}
+
+.trainer-card h3 {
+    margin: 0 0 8px;
+    color: #111827;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.trainer-card p {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.trainer-card .trainer-description {
+    color: #475569;
+}
+
+.trainer-card .trainer-status {
+    display: inline-flex;
+    margin-top: 4px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.trainer-card .trainer-status.active {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.trainer-card .trainer-status.inactive {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.trainer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.trainer-actions button {
+    min-height: 38px;
+    flex: 1 1 auto;
+    padding: 8px 12px;
+}
+
+.trainer-edit {
+    color: #fff;
+    background: #2563eb;
+}
+
+.trainer-edit:hover {
+    background: #1d4ed8;
+}
+
+.trainer-toggle {
+    color: #1f2937;
+    background: #e2e8f0;
+}
+
+.trainer-toggle:hover {
+    background: #cbd5e1;
+}
+
+.trainer-delete {
+    color: #fff;
+    background: #dc2626;
+}
+
+.trainer-delete:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 16px 20px;
+    }
+
+    main {
+        width: calc(100% - 28px);
+        margin: 28px auto 44px;
+    }
+
+    .panel {
+        border-radius: 13px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .form-field-full {
+        grid-column: auto;
+    }
+}

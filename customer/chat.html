@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat - FITZONE</title>
+    <link rel="stylesheet" href="../assets/css/chat.css?v=2">
+    <link rel="stylesheet" href="../assets/css/chat-message-actions.css?v=2">
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <header class="chat-header">
+            <div>
+                <h2>FITZONE</h2>
+                <p>Customer Service</p>
+            </div>
+
+            <a href="../index.html" class="back-button">
+             ← Kembali ke Beranda
+</a>
+        </header>
+
+        <main class="chat-main">
+            <div class="chat-info">
+                <h3>Live Chat</h3>
+                <p>Tekan lama pesan untuk menyalin, mengedit pesan sendiri, menghapus hanya dari tampilan Anda, atau menghapus pesan sendiri untuk semua orang.</p>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <p class="loading">Memuat percakapan...</p>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Ketik pesan..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="sendButton">Kirim</button>
+            </form>
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js?v=2"></script>
+    <script src="../assets/js/chat-message-actions.js?v=3"></script>
+    <script src="../assets/js/chat.js?v=5"></script>
+</body>
+</html>

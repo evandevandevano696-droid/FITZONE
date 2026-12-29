@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Dashboard Admin - FITZONE</title>
+    <link rel="stylesheet" href="../assets/css/admin-dashboard.css?v=2">
+    <script>
+        if (sessionStorage.getItem("fitzone_admin_logged_out") === "true") {
+            window.location.replace("../admin.html");
+        }
+    </script>
+</head>
+
+<body>
+
+    <div id="status">Memeriksa akses admin...</div>
+
+    <div id="dashboard" hidden>
+
+        <header>
+            <h2>FITZONE ADMIN</h2>
+            <button class="logout">Logout</button>
+        </header>
+
+        <main>
+
+            <div class="welcome">
+                <h1>Dashboard Admin</h1>
+                <p>Selamat datang di panel pengelolaan FITZONE.</p>
+            </div>
+
+            <div class="cards">
+
+                <!-- MEMBERSHIP -->
+                <a href="../admin-membership.html" class="card">
+                    <h3>Paket Membership</h3>
+                    <p>Kelola paket dan harga membership FITZONE.</p>
+                    <strong>Kelola Membership →</strong>
+                </a>
+
+                <!-- PELATIH -->
+                <a href="../admin-trainers.html" class="card">
+                    <h3>Data Pelatih</h3>
+                    <p>Kelola informasi dan spesialisasi pelatih.</p>
+                    <strong>Kelola Pelatih →</strong>
+                </a>
+
+                <!-- JADWAL -->
+                <a href="../admin-schedules.html" class="card">
+                    <h3>Jadwal Fitness</h3>
+                    <p>Kelola jadwal kelas dan pelatih.</p>
+                    <strong>Kelola Jadwal →</strong>
+                </a>
+
+                <!-- KELAS FITNESS -->
+                <a href="classes.html" class="card">
+                    <h3>Kelola Kelas Fitness</h3>
+                    <p>Kelola daftar kelas fitness.</p>
+                    <strong>Kelola Kelas →</strong>
+                </a>
+
+                    <!-- LIVE CHAT PELANGGAN -->
+                <a href="../admin/chat.html" class="card chat-card">
+
+                    <div class="chat-card-header">
+                        <div>
+                            <h3>Live Chat Pelanggan</h3>
+                            <p>Lihat dan balas pesan pelanggan FITZONE.</p>
+                        </div>
+
+                        <span id="chatUnreadCount" class="chat-badge">0</span>
+                    </div>
+
+                    <div id="chatUnreadText" class="chat-notification">
+                        Memeriksa pesan masuk...
+                    </div>
+
+                    <strong>Buka Inbox Chat →</strong>
+
+                </a>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js"></script>
+    <script src="../assets/js/admin.js?v=3"></script>
+    <script src="../assets/js/admin-dashboard.js"></script>
+
+</body>
+</html>

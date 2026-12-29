@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelola Kelas Fitness - FITZONE</title>
+
+    <link rel="stylesheet" href="../assets/css/admin-classes.css?v=2">
+</head>
+
+<body>
+
+    <div id="status">Memeriksa akses admin...</div>
+
+    <div id="pageContent" hidden>
+
+        <header class="admin-header">
+            <div>
+                <h1>FITZONE ADMIN</h1>
+                <p>Panel pengelolaan FITZONE.</p>
+            </div>
+
+            <div class="header-actions">
+                <a href="dashboard.html" class="btn-back">
+                    Kembali ke Dashboard
+                </a>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <div class="page-heading">
+                <h2>Kelola Kelas Fitness</h2>
+                <p>Atur daftar kelas fitness FITZONE.</p>
+            </div>
+
+            <!-- FORM KELAS -->
+            <section class="form-section">
+
+                <h2 id="formTitle">Tambah Kelas Fitness</h2>
+
+                <form id="classForm">
+
+                    <input type="hidden" id="classId">
+
+                    <div class="form-group">
+                        <label for="className">Nama Kelas</label>
+                        <input
+                            type="text"
+                            id="className"
+                            placeholder="Contoh: Gym Training"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classCategory">Kategori</label>
+                        <select id="classCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="Strength">Strength</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="Flexibility">Flexibility</option>
+                            <option value="Other">Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classDescription">Deskripsi Kelas</label>
+                        <textarea
+                            id="classDescription"
+                            rows="4"
+                            placeholder="Masukkan deskripsi kelas..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classPhoto">Link Foto Kelas</label>
+                        <input
+                            type="url"
+                            id="classPhoto"
+                            placeholder="https://contoh.com/foto.jpg"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="classStatus">Status Kelas</label>
+                        <select id="classStatus">
+                            <option value="true">Aktif</option>
+                            <option value="false">Tidak Aktif</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" id="saveButton">
+                            Simpan Kelas
+                        </button>
+
+                        <button type="button" id="cancelButton" hidden>
+                            Batal Edit
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- DAFTAR KELAS -->
+            <section class="list-section">
+
+                <h2>Daftar Kelas Fitness</h2>
+
+                <div id="classesList">
+                    Memuat data kelas...
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase-config.js"></script>
+    <script src="../assets/js/admin.js?v=3"></script>
+    <script src="../assets/js/classes.js?v=2"></script>
+
+</body>
+</html>

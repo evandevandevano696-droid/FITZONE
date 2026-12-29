@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Jadwal - FITZONE</title>
+    <link rel="stylesheet" href="assets/css/admin-schedules.css?v=2">
+</head>
+<body>
+
+<header>
+    <h2>FITZONE ADMIN</h2>
+    <a href="admin/dashboard.html">Kembali ke Dashboard</a>
+</header>
+
+<main>
+    <h1>Kelola Jadwal Fitness</h1>
+    <p>Atur jadwal kelas dan pelatih FITZONE.</p>
+
+    <section class="panel">
+        <h2 id="judulForm">Tambah Jadwal</h2>
+
+        <form id="formJadwal">
+            <input type="hidden" id="scheduleId">
+
+            <div class="schedule-form-grid">
+                <div class="schedule-field">
+                    <label for="kelas">Kelas Fitness</label>
+                    <select id="kelas" required>
+                        <option value="">Memuat kelas...</option>
+                    </select>
+                </div>
+
+                <div class="schedule-field">
+                    <label for="pelatih">Pelatih</label>
+                    <select id="pelatih" required>
+                        <option value="">Memuat pelatih...</option>
+                    </select>
+                </div>
+
+                <div class="schedule-field">
+                    <label for="tanggal">Tanggal</label>
+                    <input type="date" id="tanggal" required>
+                </div>
+
+                <div class="schedule-field">
+                    <label for="jamMulai">Jam Mulai</label>
+                    <input type="time" id="jamMulai" required>
+                </div>
+
+                <div class="schedule-field">
+                    <label for="jamSelesai">Jam Selesai</label>
+                    <input type="time" id="jamSelesai" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="tombolSimpan">Simpan Jadwal</button>
+                <button type="button" id="tombolBatal" onclick="resetForm()" hidden>
+                    Batal Edit
+                </button>
+            </div>
+        </form>
+
+        <p id="pesan"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Daftar Jadwal Fitness</h2>
+        <div id="daftarJadwal">Memuat jadwal...</div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/admin.js?v=3"></script>
+
+<script>
+const form = document.getElementById("formJadwal");
+const pesan = document.getElementById("pesan");
+
+let daftarKelas = [];
+let daftarPelatih = [];
+
+function tampilPesan(teks, sukses = true) {
+    pesan.textContent = teks;
+    pesan.style.color = sukses ? "green" : "red";
+}
+
+async function muatPilihan() {
+    const hasilKelas = await supabaseClient
+        .from("fitness_classes")
+        .select("id, name")
+        .eq("is_active", true)
+        .order("name");
+
+    const hasilPelatih = await supabaseClient
+        .from("trainers")
+        .select("id, name")
+        .eq("is_active", true)
+        .order("name");
+
+    if (hasilKelas.error) {
+        tampilPesan("Gagal memuat kelas: " + hasilKelas.error.message, false);
+        return false;
+    }
+
+    if (hasilPelatih.error) {
+        tampilPesan("Gagal memuat pelatih: " + hasilPelatih.error.message, false);
+        return false;
+    }
+
+    daftarKelas = hasilKelas.data || [];
+    daftarPelatih = hasilPelatih.data || [];
+
+    const pilihanKelas = document.getElementById("kelas");
+    const pilihanPelatih = document.getElementById("pelatih");
+
+    pilihanKelas.innerHTML = '<option value="">Pilih Kelas Fitness</option>';
+    pilihanPelatih.innerHTML = '<option value="">Pilih Pelatih</option>';
+
+    daftarKelas.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name;
+        pilihanKelas.appendChild(option);
+    });
+
+    daftarPelatih.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.name;
+        pilihanPelatih.appendChild(option);
+    });
+
+    return true;
+}
+
+async function muatJadwal() {
+    const { data, error } = await supabaseClient
+        .from("class_schedules")
+        .select(`
+            id,
+            class_id,
+            trainer_id,
+            schedule_date,
+            start_time,
+            end_time,
+            fitness_classes (name),
+            trainers (name)
+        `)
+        .order("schedule_date", { ascending: true });
+
+    if (error) {
+        document.getElementById("daftarJadwal").textContent =
+            "Gagal memuat jadwal: " + error.message;
+        return;
+    }
+
+    const tempat = document.getElementById("daftarJadwal");
+    tempat.innerHTML = "";
+
+    if (!data || data.length === 0) {
+        tempat.textContent = "Belum ada jadwal fitness.";
+        return;
+    }
+
+    data.forEach(item => {
+        const kartu = document.createElement("div");
+        kartu.className = "schedule-card";
+
+        const judul = document.createElement("h3");
+        judul.textContent = item.fitness_classes?.name || "Kelas tidak ditemukan";
+
+        const pelatih = document.createElement("p");
+        pelatih.textContent = "Pelatih: " +
+            (item.trainers?.name || "Tidak ditemukan");
+
+        const tanggal = document.createElement("p");
+        tanggal.textContent = "Tanggal: " + item.schedule_date;
+
+        const waktu = document.createElement("p");
+        waktu.textContent = "Waktu: " +
+            item.start_time.slice(0, 5) + " - " +
+            item.end_time.slice(0, 5);
+
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.onclick = () => editJadwal(item);
+
+        const hapus = document.createElement("button");
+        hapus.textContent = "Hapus";
+        hapus.onclick = () => hapusJadwal(item.id);
+
+        edit.className = "schedule-edit";
+        hapus.className = "schedule-delete";
+
+        const aksi = document.createElement("div");
+        aksi.className = "schedule-actions";
+        aksi.append(edit, hapus);
+
+        kartu.append(judul, pelatih, tanggal, waktu, aksi);
+        tempat.appendChild(kartu);
+    });
+}
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("scheduleId").value;
+    const mulai = document.getElementById("jamMulai").value;
+    const selesai = document.getElementById("jamSelesai").value;
+
+    if (selesai <= mulai) {
+        tampilPesan("Jam selesai harus lebih dari jam mulai.", false);
+        return;
+    }
+
+    const dataJadwal = {
+        class_id: document.getElementById("kelas").value,
+        trainer_id: document.getElementById("pelatih").value,
+        schedule_date: document.getElementById("tanggal").value,
+        start_time: mulai,
+        end_time: selesai
+    };
+
+    let hasil;
+
+    if (id) {
+        hasil = await supabaseClient
+            .from("class_schedules")
+            .update(dataJadwal)
+            .eq("id", id);
+    } else {
+        hasil = await supabaseClient
+            .from("class_schedules")
+            .insert(dataJadwal);
+    }
+
+    if (hasil.error) {
+        tampilPesan("Gagal menyimpan jadwal: " + hasil.error.message, false);
+        return;
+    }
+
+    tampilPesan("Jadwal berhasil disimpan.");
+    resetForm();
+    await muatJadwal();
+});
+
+function editJadwal(item) {
+    document.getElementById("scheduleId").value = item.id;
+    document.getElementById("kelas").value = item.class_id;
+    document.getElementById("pelatih").value = item.trainer_id;
+    document.getElementById("tanggal").value = item.schedule_date;
+    document.getElementById("jamMulai").value = item.start_time.slice(0, 5);
+    document.getElementById("jamSelesai").value = item.end_time.slice(0, 5);
+
+    document.getElementById("judulForm").textContent = "Edit Jadwal";
+    document.getElementById("tombolSimpan").textContent = "Update Jadwal";
+    document.getElementById("tombolBatal").hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetForm() {
+    form.reset();
+    document.getElementById("scheduleId").value = "";
+    document.getElementById("judulForm").textContent = "Tambah Jadwal";
+    document.getElementById("tombolSimpan").textContent = "Simpan Jadwal";
+    document.getElementById("tombolBatal").hidden = true;
+}
+
+async function hapusJadwal(id) {
+    if (!confirm("Yakin ingin menghapus jadwal ini?")) return;
+
+    const { error } = await supabaseClient
+        .from("class_schedules")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        tampilPesan("Gagal menghapus jadwal: " + error.message, false);
+        return;
+    }
+
+    tampilPesan("Jadwal berhasil dihapus.");
+    await muatJadwal();
+}
+
+async function mulaiHalaman() {
+    try {
+        const berhasil = await periksaAdmin();
+        if (!berhasil) return;
+
+        const pilihanBerhasil = await muatPilihan();
+        if (!pilihanBerhasil) return;
+
+        await muatJadwal();
+    } catch (error) {
+        tampilPesan("Gagal membuka halaman: " + error.message, false);
+    }
+}
+
+mulaiHalaman();
+</script>
+
+</body>
+</html>

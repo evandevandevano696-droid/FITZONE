@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Pelatih - FITZONE</title>
+    <link rel="stylesheet" href="assets/css/admin-trainers.css?v=3">
+</head>
+<body>
+
+<header>
+    <h2>FITZONE ADMIN</h2>
+    <a href="admin/dashboard.html">Kembali ke Dashboard</a>
+</header>
+
+<main>
+    <h1>Kelola Data Pelatih</h1>
+    <p>Tambah, edit, aktifkan, dan hapus data pelatih FITZONE.</p>
+
+    <section class="panel">
+        <h2 id="judulForm">Tambah Pelatih</h2>
+
+        <form id="formPelatih">
+            <input type="hidden" id="trainerId">
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="nama">Nama Pelatih</label>
+                    <input type="text" id="nama" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="spesialisasi">Spesialisasi</label>
+                    <input type="text" id="spesialisasi" required>
+                </div>
+
+                <div class="form-field form-field-full">
+                    <label for="deskripsi">Deskripsi</label>
+                    <textarea id="deskripsi" rows="4"></textarea>
+                </div>
+
+                <div class="form-field form-field-full">
+                    <label for="foto">URL Foto Pelatih</label>
+                    <input type="url" id="foto" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="tombolSimpan">Simpan Pelatih</button>
+                <button type="button" id="tombolBatal" onclick="resetForm()" hidden>Batal Edit</button>
+            </div>
+        </form>
+
+        <p id="pesan"></p>
+    </section>
+
+    <section class="panel">
+        <h2>Daftar Pelatih</h2>
+        <div id="daftarPelatih">Memuat data...</div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/admin.js?v=3"></script>
+
+<script>
+const form = document.getElementById("formPelatih");
+const pesan = document.getElementById("pesan");
+
+function tampilPesan(teks, sukses = true) {
+    pesan.textContent = teks;
+    pesan.style.color = sukses ? "green" : "red";
+}
+
+async function muatPelatih() {
+    const { data, error } = await supabaseClient
+        .from("trainers")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        document.getElementById("daftarPelatih").textContent = error.message;
+        return;
+    }
+
+    const tempat = document.getElementById("daftarPelatih");
+    tempat.innerHTML = "";
+
+    if (!data.length) {
+        tempat.textContent = "Belum ada data pelatih.";
+        return;
+    }
+
+    data.forEach(p => {
+        const kartu = document.createElement("div");
+        kartu.className = "trainer-card";
+
+        const nama = document.createElement("h3");
+        nama.textContent = p.name;
+
+        const spesialisasi = document.createElement("p");
+        spesialisasi.textContent = "Spesialisasi: " + p.specialization;
+
+        const deskripsi = document.createElement("p");
+        deskripsi.className = "trainer-description";
+        deskripsi.textContent = p.description || "-";
+
+        const status = document.createElement("p");
+        status.className = p.is_active
+            ? "trainer-status active"
+            : "trainer-status inactive";
+        status.textContent = p.is_active ? "Status: Aktif" : "Status: Tidak Aktif";
+
+        const edit = document.createElement("button");
+        edit.className = "trainer-edit";
+        edit.textContent = "Edit";
+        edit.onclick = () => editPelatih(p);
+
+        const aktif = document.createElement("button");
+        aktif.className = "trainer-toggle";
+        aktif.textContent = p.is_active ? "Nonaktifkan" : "Aktifkan";
+        aktif.onclick = () => ubahStatus(p.id, !p.is_active);
+
+        const hapus = document.createElement("button");
+        hapus.className = "trainer-delete";
+        hapus.textContent = "Hapus";
+        hapus.onclick = () => hapusPelatih(p.id);
+
+        const actions = document.createElement("div");
+        actions.className = "trainer-actions";
+        actions.append(edit, aktif, hapus);
+
+        kartu.append(nama, spesialisasi, deskripsi, status, actions);
+        tempat.appendChild(kartu);
+    });
+}
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("trainerId").value;
+
+    const dataPelatih = {
+        name: document.getElementById("nama").value.trim(),
+        specialization: document.getElementById("spesialisasi").value.trim(),
+        description: document.getElementById("deskripsi").value.trim(),
+        photo_url: document.getElementById("foto").value.trim()
+    };
+
+    let hasil;
+
+    if (id) {
+        hasil = await supabaseClient
+            .from("trainers")
+            .update(dataPelatih)
+            .eq("id", id);
+    } else {
+        hasil = await supabaseClient
+            .from("trainers")
+            .insert(dataPelatih);
+    }
+
+    if (hasil.error) {
+        tampilPesan("Gagal menyimpan: " + hasil.error.message, false);
+        return;
+    }
+
+    tampilPesan("Data pelatih berhasil disimpan.");
+    resetForm();
+    muatPelatih();
+});
+
+function editPelatih(p) {
+    document.getElementById("trainerId").value = p.id;
+    document.getElementById("nama").value = p.name;
+    document.getElementById("spesialisasi").value = p.specialization;
+    document.getElementById("deskripsi").value = p.description || "";
+    document.getElementById("foto").value = p.photo_url || "";
+
+    document.getElementById("judulForm").textContent = "Edit Pelatih";
+    document.getElementById("tombolSimpan").textContent = "Update Pelatih";
+    document.getElementById("tombolBatal").hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetForm() {
+    form.reset();
+    document.getElementById("trainerId").value = "";
+    document.getElementById("judulForm").textContent = "Tambah Pelatih";
+    document.getElementById("tombolSimpan").textContent = "Simpan Pelatih";
+    document.getElementById("tombolBatal").hidden = true;
+}
+
+async function ubahStatus(id, statusBaru) {
+    const { error } = await supabaseClient
+        .from("trainers")
+        .update({ is_active: statusBaru })
+        .eq("id", id);
+
+    if (error) {
+        tampilPesan("Gagal mengubah status: " + error.message, false);
+        return;
+    }
+
+    tampilPesan("Status pelatih berhasil diubah.");
+    muatPelatih();
+}
+
+async function hapusPelatih(id) {
+    if (!confirm("Yakin ingin menghapus data pelatih ini?")) return;
+
+    const { error } = await supabaseClient
+        .from("trainers")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        tampilPesan("Gagal menghapus: " + error.message, false);
+        return;
+    }
+
+    tampilPesan("Data pelatih berhasil dihapus.");
+    muatPelatih();
+}
+
+async function mulaiHalaman() {
+    try {
+        const berhasil = await periksaAdmin();
+        if (!berhasil) return;
+        await muatPelatih();
+    } catch (error) {
+        tampilPesan("Gagal membuka halaman: " + error.message, false);
+    }
+}
+
+mulaiHalaman();
+</script>
+
+</body>
+</html>
